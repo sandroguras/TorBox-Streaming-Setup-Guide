@@ -20,6 +20,7 @@
   - [2.5 Apple TV system settings](#25-apple-tv-system-settings)
   - [2.6 Troubleshooting](#26-troubleshooting)
   - [2.7 Stremio's own app and player on Apple TV](#27-stremios-own-app-and-player-on-apple-tv)
+  - [2.8 App availability on Apple TV](#28-app-availability-on-apple-tv)
 - [Part 3 – Other devices (to be added)](#part-3--other-devices-to-be-added)
 - [Appendix A – My configuration record](#appendix-a--my-configuration-record)
 - [Appendix B – Glossary](#appendix-b--glossary)
@@ -158,6 +159,11 @@ Tip: export a backup from **Save & Install** before applying a template update.
 ### 2.1 Install Fusion
 
 - **App:** *Fusion – Media Center* (free, App Store, developer listed as Marian Marian).
+
+> **Availability warning (2026-12-03):** Fusion's App Store page no longer loads, so new
+> downloads may be blocked. If you cannot find it, see
+> [2.8 App availability](#28-app-availability-on-apple-tv) for apps that are available now.
+
 - **Requires tvOS 26 or later.** Every Apple TV 4K generation can run tvOS 26.
   Update first: Settings → System → Software Updates.
 
@@ -330,6 +336,49 @@ show the track name, so tracks cannot be told apart. In practice:
 - Choose releases with a single audio track when possible. A formatter in AIOStreams
   that shows audio details in the stream line helps you pick before playing.
 
+### 2.8 App availability on Apple TV
+
+Apps that run Stremio addons keep getting removed from the App Store, and some come
+back later. Apple gives no public reason; the usual explanation is that addon support
+can be used to stream unlicensed content. Generic players such as Infuse and VLC are
+not affected.
+
+**Last checked: 2026-12-03.** Method: each App Store page was opened directly (US
+storefront). A page that no longer loads is counted as not available. Availability
+can differ by country, so confirm on your own device and update the date when you
+re-check.
+
+**Available now**
+
+| App | Where | Price | Apple TV | Notes |
+|---|---|---|---|---|
+| **Vidi · Media Center** | [App Store](https://apps.apple.com/app/vidi-media-center/id6648776878) | $4.99 once | tvOS 17+ | Closest replacement for Fusion: hands off to Infuse, VLC or Outplayer. Supports only a subset of the Stremio addon API, so test AIOStreams. Last update September 2025 |
+| **Flimra** | [App Store](https://apps.apple.com/us/app/id6757343464) | Free; $1.99/mo, $14.99/yr or $39.99 lifetime | tvOS 26.2+ | IPTV app that also lists Stremio addon support. Debrid and external players not mentioned |
+| **Velo – Media Hub** | [App Store](https://apps.apple.com/app/id6749046147) | Free; Pro $1.99/mo or $9.99/yr | tvOS 18.2+ | Apple TV only. Stremio addons for catalogs and streams, internal player |
+| **Project Exia** | TestFlight, via [projectexia.com](https://projectexia.com/guides/omni-alternative-apple-tv/) | Free; $9.99 "Lifetime" for addons | Yes | Beta software. Details come from the developer's own site |
+| **Stremio** | Sideloaded IPA from stremio.com | Free | Yes | Needs re-signing; see [2.7](#27-stremios-own-app-and-player-on-apple-tv) |
+| **NuvioTV** (unofficial port) | [GitHub](https://github.com/youngchris29-art/NuvioTV) | Free | Yes | Community port of Nuvio, not from the Nuvio team. Install method not checked |
+| **Infuse / Swiftfin + server** | App Store | See [2.3](#23-pick-a-player) | Yes | Different route: a Jellyfin-compatible server exposes the AIOStreams library. Needs a paid or private instance, not the free public one |
+
+**Not available now** (may return)
+
+| App | Status | If already installed |
+|---|---|---|
+| **Fusion – Media Center** | App Store page not loading on 2026-12-03; reported pulled in August 2026. TestFlight builds are mentioned by the community guide, join link not found | Keeps working, no App Store updates |
+| **Stremio Lite** | Removed January 2026; Stremio said it was waiting on Apple about a return | Keeps working |
+| **Omni – Content Hub** | App Store page not loading; reported removed August 2026 | Keeps working |
+| **Nuvio** | Reported removed from the App Store and TestFlight in July 2026. Never had an Apple TV app | n/a on Apple TV |
+| **Dion – Media Center** | App Store page not loading; reported pulled in August 2026 | Keeps working |
+| **KDTIVI** | App Store page not loading on 2026-12-03 | Keeps working |
+
+**What this means for this guide**
+
+- If Fusion is already on your Apple TV, everything in Part 2 still applies.
+- If you cannot download Fusion, use **Vidi** with the same manifest URL and the same
+  external player idea, or one of the other apps above.
+- Previously downloaded apps can sometimes be reinstalled from your App Store
+  purchase history even after removal.
+
 ---
 
 ## Part 3 – Other devices (to be added)
@@ -468,6 +517,8 @@ Still to check on the actual device:
 
 - [ ] Stremio on Apple TV: reproduce the missing audio track names, note the Stremio
       version, and check whether Infuse and VLC show the names for the same file.
+- [ ] Is Fusion still downloadable in our region's App Store? Re-check the list in 2.8.
+- [ ] Does AIOStreams work in Vidi (it supports only part of the addon API)?
 - [ ] Does **VLC** appear in Fusion's player list on tvOS (the store listing says
       yes; the community guide only shows Infuse)?
 - [ ] Do Outplayer / VidHub appear there too?
@@ -498,6 +549,8 @@ Still to check on the actual device:
 - Stremio on Apple TV, availability: <https://docs.elfhosted.com/guides/media/stremio-on-apple-tv/>
 - Stremio Lite on the App Store (version history): <https://apps.apple.com/fj/app/stremio-lite/id6741710156>
 - Stremio bug tracker: <https://github.com/Stremio/stremio-bugs/issues>
+- Reported App Store removals: <https://forums.macrumors.com/threads/apple-removes-multiple-media-apps-from-the-app-store.2486586/>
+- Vidi on the App Store: <https://apps.apple.com/app/vidi-media-center/id6648776878>
 - External players overview: <https://docs.elfhosted.com/stremio-addons/guide/external-players/>
 
 ---
