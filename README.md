@@ -1,5 +1,7 @@
 # TorBox Streaming Setup Guide
 
+**English** | [Русский](README.ru.md)
+
 > Documentation reviewed (not device-tested): 2026-12-03
 > Status: Apple TV 4K documented; device testing pending. Other devices: placeholders (see [Part 3](#part-3--other-devices-to-be-added)).
 > Images live in the `images/` folder next to this file. Keep the two together.
@@ -444,6 +446,8 @@ _To be added._
 - **WEB-DL** – a streaming-service rip. Much smaller, usually the practical choice.
 - **External player** – a separate app that takes over playback from the front-end app.
 - **Scrobble** – reporting what you watch to Trakt automatically.
+- **Usenet** – an old network of servers where files download straight from a
+  provider's servers, not from other users. On TorBox it is only in the Pro plan.
 
 ---
 
