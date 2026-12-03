@@ -17,6 +17,7 @@
   - [2.4 Hand playback off to the external player](#24-hand-playback-off-to-the-external-player)
   - [2.5 Apple TV system settings](#25-apple-tv-system-settings)
   - [2.6 Troubleshooting](#26-troubleshooting)
+  - [2.7 Stremio's own app and player on Apple TV](#27-stremios-own-app-and-player-on-apple-tv)
 - [Part 3 – Other devices (to be added)](#part-3--other-devices-to-be-added)
 - [Appendix A – My configuration record](#appendix-a--my-configuration-record)
 - [Appendix B – Glossary](#appendix-b--glossary)
@@ -278,6 +279,55 @@ Actual peak bitrate can be considerably higher. Test sustained throughput from T
 maximum size per resolution, or exclude the REMUX quality. Changes apply to every
 device at once.
 
+### 2.7 Stremio's own app and player on Apple TV
+
+Why this guide uses Fusion with an external player instead of Stremio itself.
+
+**Availability**
+
+- *Stremio Lite* reached the tvOS App Store in October 2025 and was removed again in
+  January 2026. It may still be installed on devices that got it back then.
+- The official route today is an IPA that you sideload and re-sign yourself.
+
+**The player**
+
+- Stremio's Apple TV app plays video with a built-in player based on **KSPlayer**
+  (its release notes mention KSPlayer updates).
+
+**Audio track names are not shown** *(our own observation on Apple TV 4K)*
+
+A video file can hold several audio tracks. Each one carries metadata: language,
+a title (for example "English 5.1 Atmos", "Commentary" or the name of a dub),
+codec and channel layout. In Stremio's player on Apple TV the audio menu does not
+show the track name, so tracks cannot be told apart. In practice:
+
+- Two tracks in the same language look identical (5.1 vs stereo, film vs commentary).
+- You cannot see which track is Atmos or which dub is which.
+- Picking the right one means trying each track by ear.
+
+> Status: seen on our device. No public bug report describing exactly this on
+> Apple TV was found on 2026-12-03, so the cause and affected versions are not
+> confirmed. Record the Stremio version and a screenshot in
+> [Appendix C](#appendix-c--open-questions--to-verify) when reproducing it.
+
+**Related problems that are publicly reported**
+
+| Report | Platform | What happens |
+|---|---|---|
+| [stremio-bugs #2111](https://github.com/Stremio/stremio-bugs/issues/2111) | Apple TV 4K (2022), tvOS 26.2, Stremio 1.3.4 | Audio track cannot be switched to another language at all |
+| [stremio-bugs #1776](https://github.com/Stremio/stremio-bugs/issues/1776) | Apple TV 4K (3rd gen), tvOS 26 | Frequent crashes and buffering in the internal player; Dolby Vision Profile 7 files can show a blank screen or wrong colours |
+| [stremio-bugs #2946](https://github.com/Stremio/stremio-bugs/issues/2946) | Samsung TV (not Apple TV) | Audio tracks missing and labels not matching the actual audio |
+
+**What to do about it**
+
+- Use the setup in this guide: Fusion hands playback to **Infuse** or **VLC**, which
+  have their own audio track menus. Check on the device that they show track names
+  for the same file.
+- If you stay on Stremio, set an external player there too. Stremio Lite's version
+  history mentions VLC as an external player.
+- Choose releases with a single audio track when possible. A formatter in AIOStreams
+  that shows audio details in the stream line helps you pick before playing.
+
 ---
 
 ## Part 3 – Other devices (to be added)
@@ -412,6 +462,8 @@ Reported in the original guide; TorBox pricing and Infuse format limitations ind
 
 Still to check on the actual device:
 
+- [ ] Stremio on Apple TV: reproduce the missing audio track names, note the Stremio
+      version, and check whether Infuse and VLC show the names for the same file.
 - [ ] Does **VLC** appear in Fusion's player list on tvOS (the store listing says
       yes; the community guide only shows Infuse)?
 - [ ] Do Outplayer / VidHub appear there too?
@@ -439,6 +491,9 @@ Still to check on the actual device:
 - Fusion install walkthrough: <https://troypoint.com/fusion-media-center/>
 - Infuse features and pricing: <https://firecore.com/infuse>
 - VLC for Apple TV: <https://www.videolan.org/vlc/download-appletv.html>
+- Stremio on Apple TV, availability: <https://docs.elfhosted.com/guides/media/stremio-on-apple-tv/>
+- Stremio Lite on the App Store (version history): <https://apps.apple.com/fj/app/stremio-lite/id6741710156>
+- Stremio bug tracker: <https://github.com/Stremio/stremio-bugs/issues>
 - External players overview: <https://docs.elfhosted.com/stremio-addons/guide/external-players/>
 
 ---
