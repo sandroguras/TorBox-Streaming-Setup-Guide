@@ -96,15 +96,15 @@ formats the results into a single list.
 If those limits get in the way, the options are a paid private ElfHosted instance,
 another community instance, or self-hosting. Configuration options may vary by instance and version.
 
-#### Interface reference screenshots
+#### Interface reference
 
-Screenshot of the ElfHosted AIOStreams landing page: see the [Corelab Stremio setup guide](https://corelab.tech/stremio-setup-guide/). (The direct image link that was here could not be confirmed on that page, so it is a page link instead.)
+No screenshots are embedded here because the interface changes often. For pictures
+of the configure page, see these community walkthroughs (they may show older versions):
 
-![AIOStreams template service selection dialog showing TorBox](https://luckynumb3rs.github.io/stremio-perfect-setup/images/3.5.png)
+- [Corelab Stremio setup guide](https://corelab.tech/stremio-setup-guide/) – the ElfHosted AIOStreams landing page.
+- [Stremio Perfect Setup, AIOStreams step](https://luckynumb3rs.github.io/stremio-perfect-setup/guide/3-AIOStreams-Setup/) – the template wizard, including service selection. Select only the services you actually use.
 
-*Community screenshot: [Stremio Perfect Setup](https://luckynumb3rs.github.io/stremio-perfect-setup/guide/3-AIOStreams-Setup/). Select only the services you actually use. This is the template wizard, not the manual Services page.*
-
-Open the [live configure page](https://aiostreams.elfhosted.com/stremio/configure) and go to **Services** for the current controls. These remote images require internet; they are not captures of your account.
+For the current controls, open the [live configure page](https://aiostreams.elfhosted.com/stremio/configure) and go to **Services**.
 
 #### Step by step
 
@@ -457,7 +457,7 @@ Reported in the original guide; TorBox pricing and Infuse format limitations ind
 - [ ] Confirm current regional Infuse Pro pricing in the App Store.
 - [ ] Confirm VLC HDR/audio behavior on the installed tvOS version.
 - [ ] Dolby Vision Profile 7 behaviour in Infuse: the cited Firecore audio article does not cover it. Find a source or test.
-- [ ] Check that the two remaining remote screenshots (TROYPOINT Insider, Stremio Perfect Setup) actually load; neither image link could be confirmed.
+- [ ] Check that the one remaining remote screenshot (TROYPOINT Insider, TorBox API key) loads; replace it with our own capture when possible.
 - [ ] Does Fusion show catalogs without a metadata addon? The official AIOStreams template brings streams only and its docs add AIOMetadata for catalogs.
 
 Still to check on the actual device:
