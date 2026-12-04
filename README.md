@@ -14,6 +14,7 @@
   - [1.1 TorBox account and API key](#11-torbox-account-and-api-key)
   - [1.2 AIOStreams (the aggregator)](#12-aiostreams-the-aggregator)
   - [1.3 Choosing streams that play smoothly](#13-choosing-streams-that-play-smoothly)
+  - [1.4 When the results look wrong](#14-when-the-results-look-wrong)
 - [Part 2 – Apple TV 4K](#part-2--apple-tv-4k)
   - [2.1 Choose the app](#21-choose-the-app)
   - [2.2 Install Vidi and add the addons](#22-install-vidi-and-add-the-addons)
@@ -22,10 +23,12 @@
   - [2.5 Apple TV system settings](#25-apple-tv-system-settings)
   - [2.6 Troubleshooting](#26-troubleshooting)
 - [Part 3 – Other devices (to be added)](#part-3--other-devices-to-be-added)
+  - [Nuvio on Android TV and Fire TV: starter notes](#nuvio-on-android-tv-and-fire-tv-starter-notes)
 - [Reference](#reference)
   - [Fusion, if you already have it](#fusion-if-you-already-have-it)
   - [Stremio's own app and player on Apple TV](#stremios-own-app-and-player-on-apple-tv)
   - [Glossary](#glossary)
+  - [Field notes from users](#field-notes-from-users)
   - [Still to verify](#still-to-verify)
   - [My configuration record](#my-configuration-record)
   - [Sources](#sources)
@@ -89,8 +92,20 @@ A picture of that screen (older interface) is in this
 > **Treat the API key like a password.** It gives full access to the account.
 > If it ever leaks, use **Get New API Key** on the same page, then update AIOStreams.
 
-TorBox no longer has its own Stremio-style addon. It goes through an addon that
-supports it, which is what AIOStreams is for.
+#### Two ways to connect TorBox
+
+| | Key in the addon | Native integration in the app |
+|---|---|---|
+| How it works | You paste the TorBox API key into AIOStreams. The addon checks TorBox and returns ready-to-play links | You link TorBox inside the app. Addons return raw torrent hashes with **no key**, and the app resolves them through your account |
+| Works in | Every Stremio-compatible app | Nuvio only (TorBox and Premiumize) |
+| Who holds the key | The addon's server | Only your device |
+| Used in this guide | **Yes** | No; see [Nuvio starter notes](#nuvio-on-android-tv-and-fire-tv-starter-notes) |
+
+Do not mix the two on the same addon: an addon that has your key returns finished
+links, so the app's own integration is silently skipped.
+
+TorBox no longer has its own Stremio-style addon, which is why the first route goes
+through AIOStreams.
 
 ### 1.2 AIOStreams (the aggregator)
 
@@ -205,6 +220,22 @@ Peak bitrate can be considerably higher than the average, so leave headroom.
   are all there if the formatter shows them.
 - To hide heavy files for good: AIOStreams → **Filters** → set a maximum size per
   resolution, or exclude the REMUX quality. The change applies on every device.
+
+### 1.4 When the results look wrong
+
+These problems come from the addon and filter setup, not from the device.
+
+| Symptom | Likely cause | What to check |
+|---|---|---|
+| No sources for a title that works elsewhere | The addon URL in this app is not the same configuration as the one that works; a required filter excludes everything; the addon timed out | Copy the exact manifest URL from the working app. Remove *Required* filters and retry. Try a second title to rule out a one-off |
+| Only results in the wrong language, or poor quality | Language preference is missing or set in the wrong place; result limits cut the list before your language appears | Set preferred languages in the addon (AIOStreams → Filters → Language). If the app has its own result filters, set them there too. Raise the result limits |
+| Results differ between two apps | The apps use different addon URLs, or one app applies its own filters on top | Compare the installed addon URLs. Look for a second layer of filters in the app's settings |
+| The app's native TorBox integration seems to do nothing | The addon still has a TorBox key, so it returns finished links | Use a keyless copy of the addon for the integration; see [Two ways to connect TorBox](#two-ways-to-connect-torbox) |
+| Fewer results after turning on a native integration | The addon instance does not return raw torrent results | The public ElfHosted AIOStreams instance does not; use another instance or the key-in-addon route |
+
+**Two layers of filters.** Where an app has its own debrid integration, results are
+filtered twice: first by the addon, then by the app. A language or quality missing
+from either layer disappears from the list.
 
 ---
 
@@ -401,9 +432,9 @@ Part 1 stays the same for all of these. Only the front-end app and the player ch
 | Device | Front-end app | Player | Status |
 |---|---|---|---|
 | Apple TV 4K | Vidi | Built-in / Infuse / VLC | Documented; device test pending |
-| Amazon Fire TV Stick / Cube | _TBD_ | _TBD_ | To do |
-| Google TV / Chromecast with Google TV | _TBD_ | _TBD_ | To do |
-| Nvidia Shield / other Android TV | _TBD_ | _TBD_ | To do |
+| Amazon Fire TV Stick / Cube | Nuvio (candidate) | ExoPlayer / mpv | Starter notes only |
+| Google TV / Chromecast with Google TV | Nuvio (candidate) | ExoPlayer / mpv | Starter notes only |
+| Nvidia Shield / other Android TV | Nuvio (candidate) | ExoPlayer / mpv | Starter notes only |
 | Roku | _TBD_ | _TBD_ | To do |
 | Smart TV built-in (Samsung Tizen / LG webOS) | _TBD_ | _TBD_ | To do |
 | iPhone / iPad | Vidi | _TBD_ | To do |
@@ -416,6 +447,49 @@ Starting pointers (from ElfHosted's external-player guide, to confirm when we ge
   Just Player, MX Player, VLC.
 - **iPhone / iPad:** Infuse, Outplayer, VLC or VidHub.
 - **Windows:** VLC.
+
+### Nuvio on Android TV and Fire TV: starter notes
+
+Collected from Nuvio's community wiki and user reports. Not a tested walkthrough yet.
+
+**What it is**
+
+- A free, open-source app that runs Stremio addons on Android phones, Android TV and
+  Fire TV. There is no Apple TV version.
+- **Players:** a custom build of ExoPlayer by default, with mpv (libmpv, beta) as an
+  alternative. The *Playback Engine* setting offers ExoPlayer, Libmpv or Auto, and
+  playback can also be passed to an external app such as VLC or MX Player.
+
+**Simplest route: reuse this guide's addon**
+
+Add the same AIOStreams manifest URL from [1.2](#12-aiostreams-the-aggregator). It
+already contains the TorBox key, so nothing else is needed and the native
+integration stays unused.
+
+**Alternative: Nuvio's native TorBox integration**
+
+1. In Nuvio open **Settings → Integrations → Connected Services**.
+2. Under **Accounts** choose **Torbox** and finish the authorization in the browser
+   until the status shows **Connected**.
+3. Turn on **Resolve playable links**.
+4. Under **Link Preparation** turn on **Prepare links**; the wiki suggests preparing 2.
+5. Install a scraper addon configured **without any debrid key**, in P2P mode. For
+   Torrentio: open its configure page, leave every debrid field empty, and install
+   that URL.
+6. Set your filters under **Result Management** (limits, sort order, size, and
+   preferred / required / excluded resolutions, audio tags and languages).
+
+**Things to know**
+
+- The public ElfHosted AIOStreams instance does not serve P2P results, so the
+  manifest URL from this guide cannot feed the native integration. A keyless copy
+  from another AIOStreams instance, or Torrentio, is needed for that.
+- You can keep both a keyed addon and a keyless one installed. Only the keyless one
+  goes through the native integration, and the two will show overlapping results.
+- **Status is unclear:** a May 2026 report says Nuvio announced the end of direct
+  debrid integration for future releases, while the community wiki still documents
+  it. Check your version before relying on it.
+- User reports put the practical gain at a few seconds of loading time.
 
 **Template for a new device.** Copy this block into a new "Part" and fill it in,
 following the same six sections as Part 2.
@@ -526,6 +600,19 @@ show the track name, so tracks cannot be told apart. In practice:
 - **Usenet** – an old network of servers where files download straight from a
   provider's servers, not from other users. On TorBox it is only in the Pro plan.
 
+### Field notes from users
+
+Reports from people using these setups. They are observations, not verified facts,
+and are kept here until someone reproduces them.
+
+| Date | Setup | Report |
+|---|---|---|
+| 2026-12-04 | Apple TV 4K, Fusion | A copy of Fusion installed before the App Store removal still runs and returns streams |
+| 2026-12-04 | Nuvio, native TorBox integration, two AIOStreams copies (one with the TorBox key, one without) | Finds sources fine. The keyless copy is the one picked up by the native integration. Set up a couple of months earlier and not touched since |
+| 2026-12-04 | Same setup | Little practical difference with or without the integration; perhaps ten seconds saved while loading |
+| 2026-12-04 | Nuvio, native TorBox integration, Torrentio without a TorBox key | One film returned no sources, another only Ukrainian-language results of poor quality. Turning the integration off and using Torrentio with the TorBox key gave the same result. The same film was fine in Stremio. Cause not established; see [1.4](#14-when-the-results-look-wrong) |
+| 2026-12-04 | Same setup | The integration's own result settings did not appear to offer Russian as a language |
+
 ### Still to verify
 
 Nothing in this guide has been run on a device yet. These are the specific gaps.
@@ -543,6 +630,8 @@ On the Apple TV:
 
 From sources:
 
+- [ ] Is Nuvio's native debrid integration still present in current releases?
+- [ ] Which languages Nuvio's Result Management filters offer (a user did not find Russian).
 - [ ] Dolby Vision Profile 7 in Infuse: no source found yet for how it behaves.
 - [ ] VLC's lack of Dolby Vision and Atmos on Apple TV rests on sources that are a few years old.
 - [ ] Current Infuse Pro price in our App Store region.
@@ -594,6 +683,13 @@ Apple TV apps
 - Stremio on Apple TV, availability: <https://docs.elfhosted.com/guides/media/stremio-on-apple-tv/>
 - Stremio bug tracker: <https://github.com/Stremio/stremio-bugs/issues>
 - Fusion community guide: <https://guide.betterer.cc/>
+
+Nuvio
+
+- Nuvio community wiki, debrid integration: <https://nuvio.wiki/integrations/debrid>
+- Nuvio community wiki, addons: <https://github.com/haaihond/Nuvio-Wiki/blob/main/docs/integrations/addons.md>
+- Nuvio community wiki, player settings: <https://github.com/haaihond/Nuvio-Wiki/blob/main/docs/settings/player.md>
+- Report on the integration's status: <https://troypoint.com/nuvio-adds-direct-debrid-integration/>
 
 Players
 
