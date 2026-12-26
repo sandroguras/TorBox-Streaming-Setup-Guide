@@ -2,8 +2,11 @@
 
 **English** | [Русский](README.ru.md)
 
-> **Status:** Apple TV 4K is documented from sources and has not been tested on a device yet. Other devices are placeholders.
-> **Last checked:** app availability 2026-12-04, everything else 2026-12-03.
+One TorBox account and one addon link, used on **any device**: Android TV, Google TV,
+Fire TV, Apple TV, phones, tablets, computers, and Samsung or LG TVs.
+
+> **Status:** written from sources. No device section has been fully tested end to end yet, and all devices are in the same position.
+> **Last checked:** 2026-12-26, from official repositories and search results. Items marked with an older date were not re-checked.
 > Menu names are given as the apps show them. Items nobody has confirmed are collected in [Still to verify](#still-to-verify).
 
 ## Contents
@@ -15,16 +18,20 @@
   - [1.2 AIOStreams (the aggregator)](#12-aiostreams-the-aggregator)
   - [1.3 Choosing streams that play smoothly](#13-choosing-streams-that-play-smoothly)
   - [1.4 When the results look wrong](#14-when-the-results-look-wrong)
-- [Part 2 – Apple TV 4K](#part-2--apple-tv-4k)
+- [Part 2 – Set up your device](#part-2--set-up-your-device)
   - [2.1 Choose the app](#21-choose-the-app)
-  - [2.2 Install Vidi and add the addons](#22-install-vidi-and-add-the-addons)
-  - [2.3 Choose a player](#23-choose-a-player)
-  - [2.4 Connect the external player and keep watch progress](#24-connect-the-external-player-and-keep-watch-progress)
-  - [2.5 Apple TV system settings](#25-apple-tv-system-settings)
-  - [2.6 Troubleshooting](#26-troubleshooting)
-- [Part 3 – Other devices (to be added)](#part-3--other-devices-to-be-added)
-  - [Nuvio on Android TV and Fire TV: starter notes](#nuvio-on-android-tv-and-fire-tv-starter-notes)
+  - [2.2 Add the addons (same in every app)](#22-add-the-addons-same-in-every-app)
+  - [2.3 Android TV, Google TV and Fire TV](#23-android-tv-google-tv-and-fire-tv)
+  - [2.4 Apple TV](#24-apple-tv)
+  - [2.5 Phones and tablets](#25-phones-and-tablets)
+  - [2.6 Windows, macOS and Linux](#26-windows-macos-and-linux)
+  - [2.7 Samsung and LG TVs](#27-samsung-and-lg-tvs)
+  - [2.8 Roku and everything else](#28-roku-and-everything-else)
+  - [2.9 Built-in or external player?](#29-built-in-or-external-player)
+- [Part 3 – Troubleshooting](#part-3--troubleshooting)
 - [Reference](#reference)
+  - [Nuvio's native TorBox integration](#nuvios-native-torbox-integration)
+  - [Apple platforms: which apps are available](#apple-platforms-which-apps-are-available)
   - [Fusion, if you already have it](#fusion-if-you-already-have-it)
   - [Stremio's own app and player on Apple TV](#stremios-own-app-and-player-on-apple-tv)
   - [Glossary](#glossary)
@@ -37,33 +44,47 @@
 
 ## Quick start
 
-You need a TorBox plan (Essential or higher), an Apple TV 4K, and a phone or computer
-for the web steps.
+You need a TorBox plan (Essential or higher), the device you want to watch on, and a
+phone or computer for the web steps.
 
 | # | Do this | Where | Details |
 |---|---|---|---|
 | 1 | Subscribe to TorBox and copy the API key | torbox.app | [1.1](#11-torbox-account-and-api-key) |
 | 2 | Configure AIOStreams with that key and copy the manifest URL | Browser | [1.2](#12-aiostreams-the-aggregator) |
-| 3 | Buy and install Vidi | Apple TV App Store | [2.2](#22-install-vidi-and-add-the-addons) |
-| 4 | Add two addons to Vidi: AIOStreams and a catalog addon | Vidi | [2.2](#22-install-vidi-and-add-the-addons) |
-| 5 | Optional: install VLC or Infuse and set it as the external player | Apple TV | [2.3](#23-choose-a-player), [2.4](#24-connect-the-external-player-and-keep-watch-progress) |
-| 6 | Turn on Match Frame Rate | Apple TV Settings | [2.5](#25-apple-tv-system-settings) |
+| 3 | Install an app for your device | Your device | Table below |
+| 4 | Add AIOStreams, plus a catalog addon if the app has none | The app | [2.2](#22-add-the-addons-same-in-every-app) |
+| 5 | Turn on frame-rate matching, if your device has it | Device settings | Your device's section |
+| 6 | Only if playback is poor: switch to an external player | The app | [2.9](#29-built-in-or-external-player) |
+
+**Pick your device**
+
+| Device | App to start with | Alternatives | Section |
+|---|---|---|---|
+| Android TV, Google TV, Nvidia Shield | Stremio or Nuvio (both free) | AIOStreams app | [2.3](#23-android-tv-google-tv-and-fire-tv) |
+| Fire TV with Fire OS | Stremio (Amazon Appstore) | Nuvio (APK) | [2.3](#23-android-tv-google-tv-and-fire-tv) |
+| Fire TV with Vega OS | Nuvio, through its installer | – | [2.3](#23-android-tv-google-tv-and-fire-tv) |
+| Apple TV | Vidi (paid) | Sideloaded apps | [2.4](#24-apple-tv) |
+| Android phone or tablet | Stremio or Nuvio (both free) | AIOStreams app | [2.5](#25-phones-and-tablets) |
+| iPhone or iPad | Vidi (paid) | Stremio Web, sideloaded apps | [2.5](#25-phones-and-tablets) |
+| Windows, macOS, Linux | Stremio (free) | Nuvio (beta), AIOStreams app | [2.6](#26-windows-macos-and-linux) |
+| Samsung or LG TV | Stremio (TV's app store) | Nuvio, through its installer | [2.7](#27-samsung-and-lg-tvs) |
+| Roku | No native app | Plug in another streaming device | [2.8](#28-roku-and-everything-else) |
 
 ---
 
 ## How it works
 
-![Four boxes in a row: TorBox passes an API key to AIOStreams, which passes a manifest URL to Vidi, which passes a stream link to Infuse or VLC. The first two are shared across devices, the last two change per device.](images/01-architecture.webp)
+![Four boxes in a row: TorBox passes an API key to AIOStreams, which passes a manifest URL to an app such as Stremio, Nuvio or Vidi, which passes a stream link to a built-in or external video player. The first two are shared across devices, the last two change per device.](images/01-architecture.webp)
 
 | Layer | What we use | Device-specific? |
 |---|---|---|
 | Debrid service | TorBox | No – one account for everything |
 | Aggregator addon | AIOStreams (ElfHosted public instance) | No – one manifest URL for everything |
-| Front-end app | Vidi (Apple TV) | **Yes** |
-| Video player | Vidi's own, or Infuse / VLC (Apple TV) | **Yes** |
+| Front-end app | Stremio, Nuvio, Vidi or another Stremio-compatible app | **Yes** |
+| Video player | The app's own, or an external one | **Yes** |
 
-Because the first two layers are shared, adding a new box or stick later only means
-choosing a front-end app and a player for it, then pasting the same manifest URL.
+Because the first two layers are shared, adding another device later only means
+choosing an app for it and pasting the same manifest URL.
 
 ---
 
@@ -75,7 +96,7 @@ Do this on a computer or phone browser. It is far easier than typing on a TV rem
 
 1. Create an account at <https://torbox.app> and pick a plan.
 
-   | Plan | Price (checked 2026-12-03) | Download slots | Usenet | Notes |
+   | Plan | Price (checked 2026-12-26) | Download slots | Usenet | Notes |
    |---|---|---|---|---|
    | Free | $0 | 1 | No | No API access or third-party apps |
    | **Essential** | $3/mo or $33/yr | 3 | No | **Minimum for this setup** |
@@ -99,7 +120,7 @@ A picture of that screen (older interface) is in this
 | How it works | You paste the TorBox API key into AIOStreams. The addon checks TorBox and returns ready-to-play links | You link TorBox inside the app. Addons return raw torrent hashes with **no key**, and the app resolves them through your account |
 | Works in | Every Stremio-compatible app | Nuvio only (TorBox and Premiumize) |
 | Who holds the key | The addon's server | Only your device |
-| Used in this guide | **Yes** | No; see [Nuvio starter notes](#nuvio-on-android-tv-and-fire-tv-starter-notes) |
+| Used in this guide | **Yes** | No; see [Nuvio's native TorBox integration](#nuvios-native-torbox-integration) |
 
 Do not mix the two on the same addon: an addon that has your key returns finished
 links, so the app's own integration is silently skipped.
@@ -129,7 +150,8 @@ formats the results into a single list.
 
 It is shared and free, so:
 
-- Rate limits apply.
+- Rate limits apply: 100 requests, refilled at one a minute, shared by all devices on
+  your internet connection.
 - Only debrid and Usenet streams are served.
 - Torrentio, AnimeKitsu and torrent catalogs are disabled.
 - The number of addons is capped.
@@ -145,8 +167,8 @@ another community instance, or self-hosting. Options can differ by instance and 
 4. In the options step, choose your **TorBox Tier** and enter the TMDB API key if asked.
 5. Go to [Save and copy the manifest URL](#save-and-copy-the-manifest-url).
 
-A template supplies **streams only, no catalogs**. The app needs a separate catalog
-addon; see [2.2](#22-install-vidi-and-add-the-addons).
+A template supplies **streams only, no catalogs**. Unless your app already has catalogs,
+add a separate catalog addon; see [2.2](#22-add-the-addons-same-in-every-app).
 
 #### Path B: build it manually
 
@@ -239,284 +261,341 @@ from either layer disappears from the list.
 
 ---
 
-## Part 2 – Apple TV 4K
+## Part 2 – Set up your device
 
-![Six steps in order: buy Vidi in the App Store, add the AIOStreams manifest URL under Vidi Settings Manage Addons, add a catalog addon, install VLC or Infuse, choose the external player in Vidi, then set Match Frame Rate and Match Dynamic Range in tvOS.](images/03-apple-tv-steps.webp)
+![Six steps that apply to every device: install the app, add the AIOStreams manifest URL, add a catalog addon if the app has none, test a title, match the frame rate in the device settings, and switch to an external player only if needed.](images/03-device-steps.webp)
+
+Read 2.1 and 2.2, then go to the section for your device. The device sections are in
+no order of preference and all follow the same layout.
 
 ### 2.1 Choose the app
 
-This guide uses **Vidi** as the app on Apple TV, because it is in the App Store today
-and can hand playback to Infuse, VLC or Outplayer.
+Any app that runs Stremio addons will do. These cover nearly every device:
 
-Apps that run Stremio addons keep getting removed from the App Store, and some come
-back later. Apple gives no public reason; the usual explanation is that addon support
-can be used to stream unlicensed content. Generic players such as Infuse and VLC are
-not affected. Re-check this list before buying anything.
+| App | Price | Where it runs | Catalogs included? |
+|---|---|---|---|
+| **Stremio** | Free | Android TV, Fire TV (Fire OS), Android, Windows, macOS, Linux, Samsung, LG; sideloaded on Apple devices | Yes (Cinemeta) |
+| **Nuvio** | Free, open source | Android TV, Fire TV, Android, computers (beta); Samsung, LG and Vega OS through an installer; iPhone and iPad through AltStore or SideStore | No, starts empty |
+| **Vidi** | $4.99 once (US store) | Apple TV, iPhone, iPad | No, starts empty |
+| **AIOStreams app** | Free | Android, Android TV, Fire TV (Fire OS), computers; beta on Apple devices, Samsung and LG | Not checked |
 
-**How it was checked:** each App Store page was opened directly. A page that no longer
-loads counts as not available. Availability can differ by country.
+The AIOStreams app works differently: it signs in to your AIOStreams configuration
+instead of taking a manifest URL. Whether that works with the free public instance
+has not been checked, so this guide does not build on it.
 
-**Available now** (Vidi checked 2026-12-04, the rest 2026-12-03)
-
-| App | Where | Price | Apple TV | Notes |
-|---|---|---|---|---|
-| **Vidi · Media Center** | [App Store](https://apps.apple.com/app/vidi-media-center/id6648776878) | $4.99 once in the US store, $5.99 in the Moldova store | tvOS 17+ | **Used in this guide.** One purchase covers iPhone, iPad and Apple TV. Supports a subset of the Stremio addon API. Last update September 2025 |
-| **Flimra** | [App Store](https://apps.apple.com/us/app/id6757343464) | Free; $1.99/mo, $14.99/yr or $39.99 lifetime | tvOS 26.2+ | IPTV app that also lists Stremio addon support. Debrid and external players not mentioned |
-| **Velo – Media Hub** | [App Store](https://apps.apple.com/app/id6749046147) | Free; Pro $1.99/mo or $9.99/yr | tvOS 18.2+ | Apple TV only. Stremio addons for catalogs and streams, internal player |
-| **Project Exia** | TestFlight, via [projectexia.com](https://projectexia.com/guides/omni-alternative-apple-tv/) | Free; $9.99 "Lifetime" for addons | Yes | Beta software. Details come from the developer's own site |
-| **Stremio** | Sideloaded IPA from stremio.com | Free | Yes | Needs re-signing; see [Stremio's own app](#stremios-own-app-and-player-on-apple-tv) |
-| **NuvioTV** (unofficial port) | [GitHub](https://github.com/youngchris29-art/NuvioTV) | Free | Yes | Community port of Nuvio, not from the Nuvio team. Install method not checked |
-| **Infuse / Swiftfin + server** | App Store | See [2.3](#23-choose-a-player) | Yes | Different route: a Jellyfin-compatible server exposes the AIOStreams library. Needs a paid or private instance, not the free public one |
-
-**Not available now** (may return)
-
-| App | Status | If already installed |
-|---|---|---|
-| **Fusion – Media Center** | App Store page not loading on 2026-12-03; reported pulled in August 2026 | Keeps working; see [Fusion, if you already have it](#fusion-if-you-already-have-it) |
-| **Stremio Lite** | Removed January 2026; Stremio said it was waiting on Apple about a return | Keeps working |
-| **Omni – Content Hub** | App Store page not loading; reported removed August 2026 | Keeps working |
-| **Nuvio** | Reported removed from the App Store and TestFlight in July 2026. Never had an Apple TV app | n/a on Apple TV |
-| **Dion – Media Center** | App Store page not loading; reported pulled in August 2026 | Keeps working |
-| **KDTIVI** | App Store page not loading on 2026-12-03 | Keeps working |
-
-Previously downloaded apps can sometimes be reinstalled from your App Store purchase
-history even after removal.
-
-### 2.2 Install Vidi and add the addons
-
-**What Vidi can and cannot do**
-
-- A fresh install is **empty**. Catalogs, search and streams all come from addons.
-- It plays **HTTP streams only**. Debrid links from TorBox are HTTP, so this fits.
-  Torrent-only (`infoHash`) streams, YouTube and external-URL streams are not supported.
-- Live TV catalogs are not supported.
-- Not every Stremio addon works. **AIOStreams has not been tested in Vidi for this guide.**
-
-**Install**
-
-1. On the Apple TV open the **App Store**, search for **Vidi**, and buy
-   **Vidi · Media Center** (tvOS 17 or later).
-2. Optional but useful: install Vidi on your iPhone or iPad too. It is the same
-   purchase, and addons added there sync to the Apple TV through iCloud.
-
-**Add the addons**
-
-You need two:
+### 2.2 Add the addons (same in every app)
 
 | Addon | What it gives | Manifest URL |
 |---|---|---|
 | **AIOStreams** | The stream links from TorBox | Your private URL from [1.2](#12-aiostreams-the-aggregator) |
-| **A catalog addon** | Home screen rows, search, posters, episode lists | Cinemeta, Stremio's official one: `https://v3-cinemeta.strem.io/manifest.json` |
+| **A catalog addon** (not needed in Stremio) | Home screen rows, search, posters, episode lists | Cinemeta, Stremio's official one: `https://v3-cinemeta.strem.io/manifest.json` |
 
-Easiest way, on the iPhone or iPad:
+| App | Where to paste the URL |
+|---|---|
+| Stremio | **Addons → Add addon**. Easiest on a computer or at <https://web.stremio.com>: addons follow your Stremio account, so sign in on the TV with the same account |
+| Nuvio | **Settings → Addons → Add Addon**, paste into **Addon URL**, then **Install Addon**. Newer versions may list Addons under **Content and Discovery**. Do not use **Plugins**: that is a separate system |
+| Vidi | **Settings → Manage Addons → Add Addon**. Addons added on an iPhone or iPad sync to Apple TV through iCloud |
 
-1. In Vidi open **Settings → Manage Addons → Add Addon**.
-2. Paste the manifest URL. When it resolves, tap **Add**.
-3. Repeat for the second addon.
-4. Open Vidi on the Apple TV. With iCloud enabled for Vidi, both addons appear there.
-
-Directly on the Apple TV: same path, **Settings → Manage Addons → Add Addon**.
-
-- Addons cannot be *configured* on tvOS. That is fine here, because the AIOStreams
-  URL from 1.2 is already configured.
-- To avoid typing a long URL with the remote: when a text field is focused, a nearby
-  iPhone or iPad on the same Apple Account shows a keyboard notification. Tap it and
-  **paste**. The **Apple TV Remote** in the iPhone Control Center does the same.
+In Nuvio, keep the catalog addon at the top of the addon list.
 
 **Check that it works**
 
 1. The home screen shows catalog rows and search finds titles.
 2. Open a movie or episode. Stream lines from AIOStreams with TorBox links are listed.
 
-If either fails, see [2.6](#26-troubleshooting).
+If either fails, see [Part 3](#part-3--troubleshooting).
 
-### 2.3 Choose a player
+### 2.3 Android TV, Google TV and Fire TV
 
-![Decision tree: if you watch 4K Dolby Vision or Dolby Atmos releases, use Infuse Pro. Otherwise, if the app's built-in player stutters or crashes, use VLC. Otherwise stay on the built-in player.](images/04-player-choice.webp)
+**Install**
 
-Vidi has its own player (KSPlayer by default, with a VLC engine as an option) and
-can hand a stream to an external app instead. Start with the built-in player and
-move to an external one only if you hit a problem.
+| Device | Stremio | Nuvio |
+|---|---|---|
+| Android TV, Google TV, Nvidia Shield | Google Play | [Google Play](https://play.google.com/store/apps/details?id=com.nuvio.app) or [APK](https://github.com/NuvioMedia/NuvioTV/releases/latest) (built for Android 7.0 or later) |
+| Fire TV with **Fire OS** | Amazon Appstore | APK from the link above, sideloaded |
+| Fire TV with **Vega OS** | Not listed for these models | [Nuvio TV Installer](https://github.com/NuvioMedia/NuvioTVSmart-Installer) 2.2.0 or later, run on a computer or phone. Needs a free Amazon developer account |
 
-| Player | Cost | Good | Not so good | Verdict |
-|---|---|---|---|---|
-| **Vidi built-in** | Included | Nothing to install, progress tracking is exact, listing claims HDR10, HDR10+, Dolby Vision and Dolby Atmos | Not tested for this guide. KSPlayer is the engine where audio track names went missing in Stremio, so check that | Try first |
-| **Infuse** | Free tier. **Pro: $1.99/mo, $16.99/yr or $99.99 lifetime** (7-day trial) | Smoothest playback, Dolby Vision (profiles 5 and 8), Dolby Atmos (E-AC3 only), frame-rate matching, Trakt sync | Dolby Vision, high-resolution Dolby/DTS-HD audio and extra video formats are **Pro** features | Best quality. Keep it if you already pay for Pro |
-| **VLC** | Free, open source, no purchases | Plays nearly every codec, runs on every Apple TV 4K | **No Dolby Vision and no Dolby Atmos** on Apple TV; plainer UI | **The simple free option.** Fine for 1080p and SDR / HDR10 |
-| **Outplayer** | Free with optional purchase | mpv-based, good format support; supported by Vidi | Less common, fewer reports | Try if VLC falls short |
+**Which Fire TV do I have?** Open **Settings → My Fire TV → About**. A software version
+starting with 1 or 2 means Vega OS, which cannot run Android apps or Downloader.
+Known Vega models: Fire TV Stick 4K Select (2025), Fire TV Stick HD (2nd gen, 2026)
+and Fire TV Stick 4K (3rd gen, 2026).
 
-**Recommendation**
+**Player**
 
-- **Want free and simple:** Vidi's own player, then **VLC** if it stutters.
-- **Watch Dolby Vision or E-AC3 Atmos releases:** **Infuse Pro**. VLC cannot do either
-  on Apple TV.
-- A sensible combo: VLC as default, Infuse only for titles VLC handles badly.
+- Stremio: **Settings → Playback → Default player → External player**, then pick a
+  stream and choose the player when Android asks. Free options: Just Player, MX Player, VLC.
+- Nuvio: the **Playback Engine** setting offers ExoPlayer, Libmpv (beta) or Auto. Try the
+  other engine first. The **Player** setting switches to an external app.
 
-**Audio on Apple TV, whichever player you use**
+**System settings**
 
-- Apple TV never passes Dolby TrueHD or DTS to a receiver as a raw bitstream.
-- Infuse decodes TrueHD and DTS-HD to multichannel LPCM. TrueHD Atmos and DTS:X
-  object data is not kept, so those play as ordinary surround.
-- Atmos works from **E-AC3** tracks, which is what streaming-service releases carry.
+- **Google TV and Android TV:** **Settings → Display & Sound → Match content frame rate**.
+  Choose the option that allows matching (labels vary: *Always*, *Seamless*, *Non-seamless*).
+- **Fire OS:** **Settings → Display & Sounds → Display → Match Original Frame Rate: On**.
+  *Video Resolution* must be set to *Auto*. Not every model has this option.
+- The app has to support matching too. In Nuvio it is **Auto Frame Rate & Resolution**.
 
-### 2.4 Connect the external player and keep watch progress
+**Good to know**
 
-1. Install the player (**VLC**, **Infuse** or **Outplayer**) from the App Store and
-   **open it once** so tvOS registers it.
-2. In Vidi open **Settings** and find the video player option. Choose the external
-   player. *(The exact menu label is not confirmed.)*
-3. Play a stream. Vidi should switch to the chosen player automatically.
+- Dolby Vision, Atmos, TrueHD and DTS support depends on the box, the TV and the
+  receiver. Check the specifications of your exact model.
 
-**Watch progress**
+### 2.4 Apple TV
 
-- Vidi tracks progress itself and syncs it between your devices through iCloud.
-- With an external player, Vidi's tracking is only **rough**: it cannot see exactly
-  where you stopped.
-- Vidi does not mention Trakt. If you want Trakt, connect it inside **Infuse**.
+**Install**
 
-### 2.5 Apple TV system settings
+1. Open the **App Store**, search for **Vidi** and buy **Vidi · Media Center**
+   (tvOS 17 or later). The same purchase covers iPhone and iPad.
+2. Add both addons from [2.2](#22-add-the-addons-same-in-every-app), most easily on an iPhone or iPad.
 
-**Video**
+Stremio-type apps are often removed from the App Store. For other options and what
+is currently gone, see [Apple platforms](#apple-platforms-which-apps-are-available).
 
-- **Settings → Video and Audio → Match Content**
-  - **Match Frame Rate: On** (most important: stops 24 fps judder)
-  - **Match Dynamic Range: On**
-- **Settings → Video and Audio → Format:** choose **4K SDR** as the base format so
-  HDR only switches on for HDR content.
+**Player**
 
-**Audio**
+- Vidi uses KSPlayer by default, with a VLC engine as an option.
+- It can also hand playback to **Infuse** or **VLC**. Install the player, open it once,
+  then select it in Vidi's **Settings**. *(The exact menu label is not confirmed.)*
+- **Infuse** plays Dolby Vision (profiles 5 and 8) and E-AC3 Atmos. These need Pro: $1.99/mo,
+  $16.99/yr or $99.99 lifetime.
+- **VLC** is free, but no source shows Dolby Vision or Atmos support on Apple TV.
 
-- **Settings → Video and Audio → Audio Format → Change Format: Off**
-- Leave **Dolby Atmos** enabled if the option is shown.
-- Check that your soundbar or receiver reports Atmos on an E-AC3 Atmos title.
-  Multichannel PCM is the expected result for decoded TrueHD and DTS-HD.
+**System settings**
 
-**Network**
+- **Settings → Video and Audio → Match Content:** turn on **Match Frame Rate** and
+  **Match Dynamic Range**.
+- **Settings → Video and Audio → Format:** choose **4K SDR**, so HDR only switches on
+  for HDR content.
+- **Audio Format → Change Format: Off**.
 
-- Use **Ethernet** if possible. On Wi-Fi use the 5 GHz or 6 GHz band.
-- What matters is sustained speed from TorBox, not only your internet plan's speed.
+**Good to know**
 
-### 2.6 Troubleshooting
+- Vidi plays HTTP streams only. TorBox links are HTTP, so this fits.
+- AIOStreams has not been tested in Vidi for this guide.
+- Progress tracking with an external player is only approximate.
+- Infuse decodes TrueHD and DTS-HD to multichannel PCM, so TrueHD Atmos and DTS:X
+  play as ordinary surround.
+
+### 2.5 Phones and tablets
+
+**Install**
+
+| Device | App | How |
+|---|---|---|
+| Android | Stremio | Google Play, or the APK from [stremio.com/downloads](https://www.stremio.com/downloads) |
+| Android | Nuvio | [Google Play](https://play.google.com/store/apps/details?id=com.nuvio.app) or [APK](https://github.com/NuvioMedia/NuvioMobile/releases/latest) |
+| iPhone, iPad | Vidi | [App Store](https://apps.apple.com/app/vidi-media-center/id6648776878), iOS 17 or later |
+| iPhone, iPad | Stremio Web | <https://web.stremio.com> in the browser |
+| iPhone, iPad | Nuvio | AltStore or SideStore, using the source URL in the [NuvioMobile README](https://github.com/NuvioMedia/NuvioMobile) |
+
+**Player**
+
+- Stremio: **Settings → Player → Play in external player**. Android: Just Player, MX Player or
+  VLC. iPhone and iPad: Infuse, Outplayer, VLC or VidHub.
+- Nuvio on Android: the **Player** setting switches to an external app.
+- Vidi: Infuse, VLC or Outplayer. Outplayer does not report progress back.
+
+**System settings**
+
+- None needed. On mobile data, set a size limit in AIOStreams ([1.3](#13-choosing-streams-that-play-smoothly)).
+
+**Good to know**
+
+- Sideloaded iPhone apps signed with a free Apple Account expire after 7 days and must be refreshed.
+
+### 2.6 Windows, macOS and Linux
+
+**Install**
+
+| App | Windows | macOS | Linux |
+|---|---|---|---|
+| Stremio, from [stremio.com/downloads](https://www.stremio.com/downloads) | Installer | Installer | Flatpak or Debian/Ubuntu package |
+| Nuvio Desktop (**beta, for testers**), from [GitHub](https://github.com/NuvioMedia/NuvioDesktop/releases) | MSI | DMG | DEB, RPM, Flatpak or AppImage |
+
+**Player**
+
+- Stremio: **Settings → Player → Play in external player**.
+- Windows: VLC. The M3U playlist option opens other players, such as mpv or MPC-HC.
+- macOS: IINA or Infuse.
+- Linux: sources mention only the M3U playlist option.
+
+**System settings**
+
+- Turn on HDR in the operating system if you have an HDR screen.
+- Computers do not match the frame rate automatically. If pans judder on a TV, set
+  the display's refresh rate to 24 Hz by hand.
+
+**Good to know**
+
+- This is the easiest place to install and test the addons before moving to a TV.
+
+### 2.7 Samsung and LG TVs
+
+**Install**
+
+| TV | Stremio | Nuvio |
+|---|---|---|
+| Samsung (Tizen) | TV's app store. Stremio's download page says 2019 or newer, its help centre says 2021 or newer | [Nuvio TV Installer](https://github.com/NuvioMedia/NuvioTVSmart-Installer): 2017 or newer (Tizen 3+) |
+| LG (webOS) | LG Content Store, 2020 or newer. Reported missing on some 2024 and 2026 models and in some regions | Same installer: 2016 or newer (webOS 3+) |
+
+Nuvio is not in either TV store. In short, the installer route is:
+
+- **Samsung:** open **Apps**, press 12345 on the remote, enable Developer Mode, enter the
+  IP address of the computer or phone running the installer, and restart the TV. Then
+  choose the TV in the installer.
+- **LG:** install LG's **Developer Mode** app, sign in with an LG developer account, turn on
+  Developer Mode and Key Server, then enter the TV's IP address and passphrase in the installer.
+
+**Player**
+
+- Apps use the TV's own video player. On LG, Stremio does not let you choose another one.
+- If a file does not play, pick a different release: the TV decides which formats work.
+
+**System settings**
+
+- No frame-rate setting was found in the sources for these TVs.
+
+**Good to know**
+
+- LG Developer Mode lasts 1000 hours (about 41 days). When it expires, the TV removes the
+  apps installed through it, so renew it in time.
+- If the app is missing or files often fail, an external streaming device is the more reliable choice.
+
+### 2.8 Roku and everything else
+
+- **Roku:** there is no native Stremio app. Mirroring from a phone, or the third-party
+  *Stroku* bridge, are workarounds. Another streaming device in the TV's HDMI port is simpler.
+- **Any device with a browser:** try <https://web.stremio.com>.
+- **Devices with a Jellyfin app** (Infuse and Swiftfin also count): a Jellyfin-compatible
+  server can expose the AIOStreams library. Plan on a private or self-hosted instance.
+
+**Adding a device to this guide?** Use the same headings as the sections above:
+*Install, Player, System settings, Good to know*, plus a row in the
+[Quick start](#quick-start) table.
+
+### 2.9 Built-in or external player?
+
+![Decision tree: if the app's built-in player plays your files well, keep it. If not, and your device allows an external player, use Just Player, MX Player or VLC on Android, Infuse or VLC on Apple devices, and VLC or IINA on computers. If the device does not allow one, as on Samsung and LG TVs, pick a smaller or different release.](images/04-player-choice.webp)
+
+Start with the built-in player. Move to an external one only if you see stutter,
+missing sound, wrong colours or unnamed audio tracks.
+
+| Player | Runs on | Cost | Notes |
+|---|---|---|---|
+| **VLC** | Nearly everything | Free | Plays most codecs. Weak on Dolby Vision |
+| **Just Player** | Android, Android TV, Fire OS | Free | Based on ExoPlayer |
+| **MX Player** | Android, Android TV, Fire OS | Free version available | Common choice on Android |
+| **Infuse** | Apple TV, iPhone, iPad, Mac | Free tier; Pro is paid | Dolby Vision and E-AC3 Atmos in Pro. Syncs with Trakt |
+| **Outplayer** | iPhone, iPad | Free version available | **Not on Apple TV** |
+| **IINA** | macOS | Free | Based on mpv |
+
+Watch progress is usually less exact with an external player, because the app cannot
+always see where you stopped.
+
+---
+
+## Part 3 – Troubleshooting
+
+These apply to every device unless a row says otherwise. For missing, wrong or
+differing results, start with [1.4](#14-when-the-results-look-wrong).
 
 **Setup**
 
 | Symptom | Likely cause | Fix |
 |---|---|---|
-| Vidi home screen is empty, search finds nothing | No catalog addon | Add Cinemeta or another catalog addon (2.2) |
-| Addon will not add, or only **Configure** is offered | URL is not a configured manifest, or the addon uses parts of the API Vidi lacks | Use the full URL ending in `manifest.json`; add it on iPhone or iPad instead |
-| Addon added on the phone does not show on Apple TV | iCloud off for Vidi, or different Apple Account | Enable iCloud for Vidi on both devices; add it on the TV directly |
-| Titles open but no streams are listed | Wrong or expired API key, plan lapsed, addon timeout, rate limit, or an incompatibility between AIOStreams and Vidi | Check the TorBox plan; re-paste the key in AIOStreams → Services; wait and retry; reduce the number of addons. If it still fails, try another app from [2.1](#21-choose-the-app) |
+| Home screen is empty, search finds nothing | No catalog addon (Nuvio and Vidi start empty) | Add Cinemeta or another catalog addon ([2.2](#22-add-the-addons-same-in-every-app)) |
+| Addon will not add, or only **Configure** is offered | URL is not a configured manifest | Use the full URL ending in `manifest.json` |
+| Nuvio rejects the link | It was pasted under **Plugins** | Paste it under **Addons** |
+| Addon added on one device is missing on another | Different account, or sync is off | Stremio: same Stremio account on both. Vidi: same Apple Account, iCloud on |
+| Titles open but no streams are listed | Wrong API key, plan lapsed, addon timeout, a *Required* filter, or a rate limit | Check the TorBox plan; re-paste the key in AIOStreams → Services; relax the filters; wait and retry |
+| "Public rate-limit exceeded" | The public instance's allowance is used up. All devices on your home connection share it | Wait: it refills on its own. Otherwise use another instance |
 | Stream list is slow | Too many addons or long timeouts | Keep 2–3 addons; lower their **Timeout** |
 | AIOStreams config page appears empty | Not signed in | Sign in with UUID + password |
+| App cannot be installed on a new Fire TV Stick | Vega OS | See [2.3](#23-android-tv-google-tv-and-fire-tv) |
+| App vanished from an LG TV | Developer Mode expired | Renew it and reinstall ([2.7](#27-samsung-and-lg-tvs)) |
 
 **Playback**
 
 | Symptom | Likely cause | Fix |
 |---|---|---|
-| Stutter or crash in the built-in player | Player limits | Switch to an external player (2.3 / 2.4) |
-| Stutter in **every** player | Throughput, server congestion, buffering or decoding bottleneck | Pick a smaller file first ([1.3](#13-choosing-streams-that-play-smoothly)) |
-| Regular micro-judder on pans | Frame rate mismatch | Turn on **Match Frame Rate** (2.5) |
-| Long buffering before start | Stream not cached on TorBox | Choose results marked as cached; in AIOStreams filters, exclude or push down uncached |
-| No sound, or video without audio | Audio format not supported by the player or its tier | Infuse free lacks high-resolution Dolby/DTS-HD → use Pro or VLC, or pick an AAC / plain Dolby Digital release |
-| Washed-out or odd colours in VLC | Dolby Vision file; VLC has no Dolby Vision | Use Infuse Pro for that title, or pick an SDR / HDR10 release |
+| Stutter or crash in the built-in player only | Player limits | Try another engine or an external player ([2.9](#29-built-in-or-external-player)) |
+| Stutter in **every** player | Throughput, server congestion or decoding limits | Pick a smaller file ([1.3](#13-choosing-streams-that-play-smoothly)). Use Ethernet, or 5 / 6 GHz Wi-Fi |
+| Regular micro-judder on pans | Frame rate mismatch | Turn on frame-rate matching in your device's section |
+| Long buffering before start | Stream not cached on TorBox | Choose results marked as cached; exclude uncached ones in AIOStreams filters |
+| Video without sound | Audio format not supported by the player, TV or receiver | Try another player, or an AAC / plain Dolby Digital release |
+| Washed-out, green or purple picture | Dolby Vision file on a player or screen without Dolby Vision | Pick an SDR or HDR10 release, or a player that supports it |
 | Audio tracks have no names | Player does not show track titles | Try another player; pick a release with one audio track |
-| External player does not open | Player never launched, or not selected | Open the player app once; re-select it in Vidi's settings |
-| Resume point is off after external playback | Vidi's external tracking is approximate | Use the built-in player, or rely on the external player's own resume |
-
----
-
-## Part 3 – Other devices (to be added)
-
-Part 1 stays the same for all of these. Only the front-end app and the player change.
-
-| Device | Front-end app | Player | Status |
-|---|---|---|---|
-| Apple TV 4K | Vidi | Built-in / Infuse / VLC | Documented; device test pending |
-| Amazon Fire TV Stick / Cube | Nuvio (candidate) | ExoPlayer / mpv | Starter notes only |
-| Google TV / Chromecast with Google TV | Nuvio (candidate) | ExoPlayer / mpv | Starter notes only |
-| Nvidia Shield / other Android TV | Nuvio (candidate) | ExoPlayer / mpv | Starter notes only |
-| Roku | _TBD_ | _TBD_ | To do |
-| Smart TV built-in (Samsung Tizen / LG webOS) | _TBD_ | _TBD_ | To do |
-| iPhone / iPad | Vidi | _TBD_ | To do |
-| Mac / Windows PC | _TBD_ | _TBD_ | To do |
-
-Starting pointers (from ElfHosted's external-player guide, to confirm when we get there):
-
-- **Android TV / Fire TV / Google TV:** Stremio has official apps; in the TV app the
-  path is Settings → Playback → Default player → External player. Free players:
-  Just Player, MX Player, VLC.
-- **iPhone / iPad:** Infuse, Outplayer, VLC or VidHub.
-- **Windows:** VLC.
-
-### Nuvio on Android TV and Fire TV: starter notes
-
-Collected from Nuvio's community wiki and user reports. Not a tested walkthrough yet.
-
-**What it is**
-
-- A free, open-source app that runs Stremio addons on Android phones, Android TV and
-  Fire TV. There is no Apple TV version.
-- **Players:** a custom build of ExoPlayer by default, with mpv (libmpv, beta) as an
-  alternative. The *Playback Engine* setting offers ExoPlayer, Libmpv or Auto, and
-  playback can also be passed to an external app such as VLC or MX Player.
-
-**Simplest route: reuse this guide's addon**
-
-Add the same AIOStreams manifest URL from [1.2](#12-aiostreams-the-aggregator). It
-already contains the TorBox key, so nothing else is needed and the native
-integration stays unused.
-
-**Alternative: Nuvio's native TorBox integration**
-
-1. In Nuvio open **Settings → Integrations → Connected Services**.
-2. Under **Accounts** choose **Torbox** and finish the authorization in the browser
-   until the status shows **Connected**.
-3. Turn on **Resolve playable links**.
-4. Under **Link Preparation** turn on **Prepare links**; the wiki suggests preparing 2.
-5. Install a scraper addon configured **without any debrid key**, in P2P mode. For
-   Torrentio: open its configure page, leave every debrid field empty, and install
-   that URL.
-6. Set your filters under **Result Management** (limits, sort order, size, and
-   preferred / required / excluded resolutions, audio tags and languages).
-
-**Things to know**
-
-- The public ElfHosted AIOStreams instance does not serve P2P results, so the
-  manifest URL from this guide cannot feed the native integration. A keyless copy
-  from another AIOStreams instance, or Torrentio, is needed for that.
-- You can keep both a keyed addon and a keyless one installed. Only the keyless one
-  goes through the native integration, and the two will show overlapping results.
-- **Status is unclear:** a May 2026 report says Nuvio announced the end of direct
-  debrid integration for future releases, while the community wiki still documents
-  it. Check your version before relying on it.
-- User reports put the practical gain at a few seconds of loading time.
-
-**Template for a new device.** Copy this block into a new "Part" and fill it in,
-following the same six sections as Part 2.
-
-```markdown
-## Part N – <Device name>
-
-- **Status:** not started / in progress / done
-- **OS version:**
-
-### N.1 Choose the app            (what is available, where, cost)
-### N.2 Install the app and add the addons
-### N.3 Choose a player           (built-in or external, which one)
-### N.4 Connect the external player and keep watch progress
-### N.5 System settings           (frame-rate matching, resolution, audio output)
-### N.6 Troubleshooting           (device-specific items only)
-```
+| External player does not open | Not installed, never launched, or not selected | Open it once, then select it again in the app |
+| Resume point is off after external playback | The app only estimates external progress | Use the built-in player, or the external player's own resume |
 
 ---
 
 ## Reference
 
+### Nuvio's native TorBox integration
+
+An alternative to keeping the TorBox key in AIOStreams. You do not need it: the manifest
+URL from [1.2](#12-aiostreams-the-aggregator) works in Nuvio as it is.
+
+1. In Nuvio open **Settings → Integrations → Connected Services**.
+2. Under **Accounts** choose **Torbox** and finish the authorization in the browser
+   until the status shows **Connected**.
+3. Turn on **Resolve playable links**.
+4. Optional: under **Link Preparation** turn on **Prepare links**; the wiki suggests preparing 2.
+5. Install a source addon configured **without any debrid key**, in P2P mode. For
+   Torrentio: open its configure page, leave every debrid field empty, and install that URL.
+6. Set your filters under **Result Management**.
+
+**Things to know**
+
+- The public ElfHosted AIOStreams instance does not serve P2P results, so it cannot
+  feed this integration. Use a keyless copy from another instance, or Torrentio.
+- You can keep a keyed and a keyless addon installed together. Only the keyless one
+  goes through the integration, and the results will overlap.
+- **Status:** a May 2026 report said the feature would be dropped. The community wiki and
+  ElfHosted still document it, and Nuvio's November and December 2026 beta notes include
+  debrid fixes, so it appears to be alive.
+- User reports put the practical gain at a few seconds of loading time.
+
+### Apple platforms: which apps are available
+
+Apps that run Stremio addons keep getting removed from the App Store, and some come
+back later. Apple gives no public reason. Generic players such as Infuse and VLC are
+not affected. Re-check before buying anything; availability can differ by country.
+
+**Available** (Vidi and Velo confirmed in the US and Moldova stores on 2026-12-26; Velo Pro and Project Exia prices are from 2026-12-03)
+
+| App | Where | Price | Devices | Notes |
+|---|---|---|---|---|
+| **Vidi · Media Center** | [App Store](https://apps.apple.com/app/vidi-media-center/id6648776878) | $4.99 once in the US store, $5.99 in the Moldova store | tvOS 17+, iPhone, iPad | Last update September 2025. Supports a subset of the Stremio addon API |
+| **Velo – Media Hub** | [App Store](https://apps.apple.com/app/id6749046147) | Free; Pro $1.99/mo or $9.99/yr | tvOS 18.2+ | Stremio addons for catalogs and streams, internal player |
+| **Project Exia** | TestFlight, via [projectexia.com](https://projectexia.com/guides/omni-alternative-apple-tv/) | Free; $9.99 "Lifetime" for addons | Apple TV | Beta. Details come from the developer's own site |
+| **Stremio** | Sideloaded IPA from stremio.com. AltStore PAL is also reported for the EU, Brazil and Japan | Free | Apple TV, iPhone, iPad | Needs re-signing when sideloaded |
+| **NuvioTV** (unofficial port) | [GitHub](https://github.com/youngchris29-art/NuvioTV/releases) | Free | Apple TV | Unsigned beta IPA, installed with Sideloadly or atvloadly. A free Apple Account signature lasts 7 days |
+| **AIOStreams app** | Sideloaded, see the [AIOStreams README](https://github.com/Viren070/AIOStreams) | Free | Apple TV, iPhone, iPad | Beta |
+
+**Not in the App Store now** (may return; installed copies are expected to keep working)
+
+| App | Status |
+|---|---|
+| **Fusion – Media Center** | Reported pulled in August 2026; see [below](#fusion-if-you-already-have-it) |
+| **Stremio Lite** | Removed January 2026; Stremio said it was waiting on Apple about a return |
+| **Omni – Content Hub** | Reported removed August 2026 |
+| **Nuvio** (iPhone, iPad) | Reported removed July 2026; now installed through AltStore or SideStore |
+| **Dion – Media Center** | Reported pulled in August 2026 |
+| **KDTIVI** | App Store page not loading on 2026-12-03 |
+| **Flimra** | Was listed on 2026-12-03, gone from the US and Moldova stores on 2026-12-26 |
+
+> The App Store also has a free app called *Nuvio* from the seller RGN Ventures. The
+> Nuvio project does not link to it, so do not assume it is the same app.
+
+Previously downloaded apps can sometimes be reinstalled from your App Store purchase history.
+
 ### Fusion, if you already have it
 
-Fusion – Media Center was the app this guide first used. Its App Store page stopped
-loading (see [2.1](#21-choose-the-app)), but an installed copy keeps working. It
-needs tvOS 26 or later.
+Fusion – Media Center is an Apple TV app. Its App Store page stopped loading (see
+[Apple platforms](#apple-platforms-which-apps-are-available)), but an installed copy
+keeps working. It needs tvOS 26 or later.
 
 - **Add AIOStreams:** **Settings → Addons**, paste the manifest URL, select **Add**.
   It should then appear under **Installed Addons**.
@@ -534,7 +613,8 @@ needs tvOS 26 or later.
 
 ### Stremio's own app and player on Apple TV
 
-Why this guide does not use Stremio itself on Apple TV.
+Stremio is a good choice on most devices. This section explains why it is not the first
+suggestion on Apple TV.
 
 **Availability**
 
@@ -564,15 +644,15 @@ show the track name, so tracks cannot be told apart. In practice:
 
 **Related problems that are publicly reported**
 
-| Report | Platform | What happens |
-|---|---|---|
-| [stremio-bugs #2111](https://github.com/Stremio/stremio-bugs/issues/2111) | Apple TV 4K (2022), tvOS 26.2, Stremio 1.3.4 | Audio track cannot be switched to another language at all |
-| [stremio-bugs #1776](https://github.com/Stremio/stremio-bugs/issues/1776) | Apple TV 4K (3rd gen), tvOS 26 | Frequent crashes and buffering in the internal player; Dolby Vision Profile 7 files can show a blank screen or wrong colours |
-| [stremio-bugs #2946](https://github.com/Stremio/stremio-bugs/issues/2946) | Samsung TV (not Apple TV) | Audio tracks missing and labels not matching the actual audio |
+| Report | Platform | What happens | State on 2026-12-26 |
+|---|---|---|---|
+| [stremio-bugs #2111](https://github.com/Stremio/stremio-bugs/issues/2111) | Apple TV 4K (2022), tvOS 26.2, Stremio 1.3.4 | Audio track cannot be switched to another language at all | Open |
+| [stremio-bugs #1776](https://github.com/Stremio/stremio-bugs/issues/1776) | Apple TV 4K (3rd gen), tvOS 26 | Frequent crashes and buffering in the internal player; Dolby Vision Profile 7 files can show a blank screen or wrong colours | Closed as fixed in January 2026; a later comment says Profile 7 still fails |
+| [stremio-bugs #2946](https://github.com/Stremio/stremio-bugs/issues/2946) | Samsung TV (not Apple TV) | Audio tracks missing and labels not matching the actual audio | Open |
 
 **What to do about it**
 
-- Use an app from [2.1](#21-choose-the-app) with an external player such as Infuse
+- Use an app from [2.4](#24-apple-tv) with an external player such as Infuse
   or VLC, which have their own audio track menus.
 - If you stay on Stremio, set an external player there too. Stremio Lite's version
   history mentions VLC as an external player.
@@ -615,54 +695,52 @@ and are kept here until someone reproduces them.
 
 ### Still to verify
 
-Nothing in this guide has been run on a device yet. These are the specific gaps.
+Nobody has run these setups from start to finish for this guide. If you do, please
+note the device, app version and result.
 
-On the Apple TV:
+On a device:
 
-- [ ] Does AIOStreams add and return streams in Vidi?
-- [ ] Does Cinemeta work in Vidi as the catalog addon?
-- [ ] Exact menu label for choosing the external player in Vidi.
-- [ ] Does Vidi's built-in player show audio track names?
-- [ ] Do Infuse and VLC show audio track names for the same file?
-- [ ] Does VLC handle our typical 4K files without stutter?
-- [ ] Stremio on Apple TV: reproduce the missing audio track names and note the Stremio version.
-- [ ] Is Fusion still downloadable in our region's App Store?
+- [ ] **Android TV / Google TV:** AIOStreams in Stremio and in Nuvio; exact frame-rate matching labels.
+- [ ] **Fire TV:** the same on Fire OS; the Nuvio installer on Vega OS.
+- [ ] **Apple TV:** AIOStreams and Cinemeta in Vidi; menu label for the external player; audio track names in Vidi, Infuse and VLC.
+- [ ] **iPhone / iPad:** external player choice in Vidi; Stremio Web with TorBox links.
+- [ ] **Computers:** external player options in the current Stremio on Windows, macOS and Linux.
+- [ ] **Samsung / LG:** which model years really have Stremio in the store; which audio and HDR formats play.
 
 From sources:
 
-- [ ] Is Nuvio's native debrid integration still present in current releases?
+- [ ] Does the AIOStreams app work with the free public ElfHosted instance?
 - [ ] Which languages Nuvio's Result Management filters offer (a user did not find Russian).
-- [ ] Dolby Vision Profile 7 in Infuse: no source found yet for how it behaves.
-- [ ] VLC's lack of Dolby Vision and Atmos on Apple TV rests on sources that are a few years old.
-- [ ] Current Infuse Pro price in our App Store region.
-- [ ] How Project Exia and NuvioTV install in practice.
+- [ ] Does VLC 4 bring Dolby Vision or Atmos to Apple TV?
+- [ ] Dolby Vision Profile 7: which players handle it on which devices.
 - [ ] Which AIOStreams source addons give the best results with TorBox on the public instance.
-- [ ] Is the public instance enough, or do we hit rate limits in daily use?
+- [ ] Is the public instance enough, or do its rate limits get in the way in daily use?
 
 ### My configuration record
 
 > This file is public. **Do not write the API key, password, UUID or manifest URL
 > here.** Keep them in a password manager and note only where they live.
 
+**Shared**
+
 | Item | Value |
 |---|---|
-| TorBox plan | |
-| TorBox renewal date | |
+| TorBox plan and renewal date | |
 | TorBox API key | _stored in:_ |
 | AIOStreams instance | `https://aiostreams.elfhosted.com` |
-| AIOStreams UUID | _stored in:_ |
-| AIOStreams password | _stored in:_ |
+| AIOStreams UUID and password | _stored in:_ |
 | Manifest URL | _stored in:_ |
 | Template used (if any) | |
 | Source addons enabled | |
 | Formatter | |
-| Preferred resolutions | |
-| Preferred languages | |
+| Preferred resolutions and languages | |
 | Size / quality exclusions | |
-| Apple TV model and tvOS version | |
-| App and version on Apple TV | |
-| Catalog addon | |
-| Default player on Apple TV | |
+
+**Per device** (one row each)
+
+| Device and OS version | App and version | Catalog addon | Player | Works? |
+|---|---|---|---|---|
+| | | | | |
 
 ### Sources
 
@@ -672,31 +750,52 @@ TorBox and AIOStreams
 - TorBox API authentication: <https://api-docs.torbox.app/docs/authentication>
 - TorBox with Stremio-style addons: <https://docs.elfhosted.com/guides/media/torbox-stremio-addon/>
 - AIOStreams setup guide (ElfHosted): <https://docs.elfhosted.com/stremio-addons/guide/aiostreams-setup/>
+- ElfHosted rate limits: <https://docs.elfhosted.com/stremio-addons/guide/rate-limits/>
+- AIOStreams project and apps: <https://github.com/Viren070/AIOStreams>
 - AIOStreams official docs: <https://aiostreams.org/configuration/setup/>
 
-Apple TV apps
+Stremio
 
-- Vidi on the App Store: <https://apps.apple.com/app/vidi-media-center/id6648776878>
-- Vidi, adding addons: <https://vidi.plomo.se/manual/add-addon.html>
-- Vidi, supported addon features: <https://vidi.plomo.se/addons.html>
-- Reported App Store removals: <https://forums.macrumors.com/threads/apple-removes-multiple-media-apps-from-the-app-store.2486586/>
-- Stremio on Apple TV, availability: <https://docs.elfhosted.com/guides/media/stremio-on-apple-tv/>
-- Stremio bug tracker: <https://github.com/Stremio/stremio-bugs/issues>
-- Fusion community guide: <https://guide.betterer.cc/>
+- Downloads for every platform: <https://www.stremio.com/downloads>
+- Smart TV support: <https://stremio.zendesk.com/hc/en-us/articles/360021473791-Smart-TV>
+- Bug tracker: <https://github.com/Stremio/stremio-bugs/issues>
+- Missing on 2026 LG TVs: <https://github.com/Stremio/stremio-features/issues/1829>
+- No Roku app, *Stroku* bridge: <https://troypoint.com/stremio-on-roku-with-stroku/>
 
 Nuvio
 
-- Nuvio community wiki, debrid integration: <https://nuvio.wiki/integrations/debrid>
-- Nuvio community wiki, addons: <https://github.com/haaihond/Nuvio-Wiki/blob/main/docs/integrations/addons.md>
-- Nuvio community wiki, player settings: <https://github.com/haaihond/Nuvio-Wiki/blob/main/docs/settings/player.md>
+- Android TV and Fire OS: <https://github.com/NuvioMedia/NuvioTV>
+- Phones: <https://github.com/NuvioMedia/NuvioMobile>
+- Computers: <https://github.com/NuvioMedia/NuvioDesktop>
+- Samsung, LG and Vega OS: <https://github.com/NuvioMedia/NuvioTVSmart>
+- AIOStreams in Nuvio (ElfHosted): <https://docs.elfhosted.com/nuvio/aiostreams-nuvio/>
+- Community wiki, debrid: <https://github.com/haaihond/Nuvio-Wiki/blob/main/docs/integrations/debrid.md>
+- Community wiki, addons: <https://github.com/haaihond/Nuvio-Wiki/blob/main/docs/integrations/addons.md>
+- Community wiki, player settings: <https://github.com/haaihond/Nuvio-Wiki/blob/main/docs/settings/player.md>
 - Report on the integration's status: <https://troypoint.com/nuvio-adds-direct-debrid-integration/>
+
+Fire TV and Google TV
+
+- Fire TVs with Vega OS: <https://www.aftvnews.com/these-are-the-fire-tvs-that-dont-support-sideloading-or-downloader-due-to-vega-os-replacing-fire-os/>
+- Stremio in the Amazon Appstore: <https://www.aftvnews.com/stremio-is-now-in-the-official-fire-tv-appstore/>
+- Google TV display settings: <https://support.google.com/chromecast/answer/10117046>
+
+Apple
+
+- Vidi, adding addons: <https://vidi.plomo.se/manual/add-addon>
+- Vidi, supported addon features: <https://vidi.plomo.se/addons>
+- Vidi, video players: <https://vidi.plomo.se/video>
+- Reported App Store removals: <https://forums.macrumors.com/threads/apple-removes-multiple-media-apps-from-the-app-store.2486586/>
+- Stremio on Apple devices: <https://docs.elfhosted.com/guides/media/stremio-on-apple-tv/>
+- Match Content on Apple TV: <https://support.apple.com/en-us/102277>
+- Fusion community guide: <https://guide.betterer.cc/>
 
 Players
 
+- External players by device: <https://docs.elfhosted.com/stremio-addons/guide/external-players/>
 - Infuse features and pricing: <https://firecore.com/infuse>
-- Infuse audio limits (Firecore): <https://support.firecore.com/hc/en-us/articles/217735707-Audio-Options-Capabilities>
-- VLC for Apple TV: <https://www.videolan.org/vlc/download-appletv.html>
-- External players overview: <https://docs.elfhosted.com/stremio-addons/guide/external-players/>
+- Infuse audio limits: <https://support.firecore.com/hc/en-us/articles/217735707-Audio-Options-Capabilities>
+- VLC: <https://www.videolan.org/vlc/>
 
 ---
 
